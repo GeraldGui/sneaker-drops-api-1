@@ -20,17 +20,8 @@ public class SneakerService {
         this.sneakerRepository = sneakerRepository;
         this.brandRepository = brandRepository;
     }
-
-    public long count() {
-        return sneakerRepository.count();
-    }
-
     public List<Sneaker> allSneakers() {
         return sneakerRepository.findAll();
-    }
-
-    public List<Brand> allBrands() {
-        return brandRepository.findAll();
     }
 
     public List<Sneaker> byYear(int year) {
@@ -44,9 +35,11 @@ public class SneakerService {
     public List<Sneaker> byMaxPrice(double price) {
         return sneakerRepository.findByPriceLessThan(price);
     }
+
     public List<Sneaker> search(double maxPrice, int minYear) {
         return sneakerRepository.search(maxPrice, minYear);
     }
+
     public List<Sneaker> byBrand(String brandName) {
         return sneakerRepository.findByBrandNameContainingIgnoreCase(brandName);
     }
@@ -72,23 +65,5 @@ public class SneakerService {
         }
 
         sneakerRepository.deleteById(id);
-    }
-
-    public void seedIfEmpty() {
-        if (sneakerRepository.count() > 0) {
-            return;
-        }
-
-        Brand nike = brandRepository.save(new Brand("Nike"));
-        Brand jordan = brandRepository.save(new Brand("Jordan"));
-        Brand adidas = brandRepository.save(new Brand("Adidas"));
-        Brand newBalance = brandRepository.save(new Brand("New Balance"));
-        Brand puma = brandRepository.save(new Brand("Puma"));
-
-        sneakerRepository.save(new Sneaker("Air Force 1'07", 115.00, 1982, nike));
-        sneakerRepository.save(new Sneaker("Air Jordan 13", 150.00, 1997, jordan));
-        sneakerRepository.save(new Sneaker("Samba OG", 100.00, 1950, adidas));
-        sneakerRepository.save(new Sneaker("574 Core", 100.00, 1988, newBalance));
-        sneakerRepository.save(new Sneaker("Suede Classic", 75.00, 1968, puma));
     }
 }
